@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 101 — Jungle Creations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F2EB;
+    --black: #111110;
+    --green: #8BFF57;
+    --green-dim: #6ED940;
+    --mid: #2A2A28;
+    --border: #2E2E2B;
+    --text-muted: #888884;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--cream);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(17,17,16,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  /* HERO */
+  .hero {
+    padding: 100px 32px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span { color: var(--green); }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--text-muted);
+    max-width: 600px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  /* SECTION LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  section {
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  p { color: #C8C4BB; line-height: 1.7; }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .card {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--green);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .card h3 { font-size: 16px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: var(--text-muted); }
+
+  /* PROMPT BLOCKS */
+  .prompt-section { margin-top: 40px; }
+
+  .team-block { margin-bottom: 48px; }
+
+  .team-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .team-label .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  .team-label h3 { margin: 0; font-size: 17px; }
+
+  .prompt-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .prompt-item {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: #C8C4BB;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .prompt-item:hover { border-color: var(--green); }
+
+  .prompt-text { flex: 1; font-style: italic; }
+
+  .copy-btn {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .copy-btn:hover { color: var(--green); }
+  .copy-btn.copied { color: var(--green); }
+
+  /* GLOSSARY */
+  .glossary-list { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
+
+  .glossary-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .glossary-term {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--cream);
+  }
+
+  .glossary-def {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* DEEPER TRACK */
+  .deeper-block {
+    background: linear-gradient(135deg, #1A1F14 0%, #111110 100%);
+    border: 1px solid var(--green);
+    border-radius: 10px;
+    padding: 40px;
+    margin-top: 40px;
+  }
+
+  .deeper-block .badge {
+    display: inline-block;
+    background: var(--green);
+    color: var(--black);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .deeper-block h3 { font-size: 22px; margin-bottom: 12px; }
+  .deeper-block p { margin-bottom: 24px; }
+
+  .step-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .step-content p { font-size: 14px; color: var(--text-muted); }
+
+  /* MCP / GITHUB ACCORDION */
+  .accordion { margin-top: 32px; }
+
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .accordion-header {
+    width: 100%;
+    background: var(--mid);
+    border: none;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 18px 24px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+  }
+
+  .accordion-header:hover { background: #333330; }
+
+  .accordion-arrow {
+    font-size: 18px;
+    transition: transform 0.3s;
+    color: var(--green);
+  }
+
+  .accordion-body {
+    display: none;
+    padding: 20px 24px 24px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    background: #1A1A18;
+    border-top: 1px solid var(--border);
+  }
+
+  .accordion-body.open { display: block; }
+  .accordion-arrow.open { transform: rotate(180deg); }
+
+  .accordion-body ul { padding-left: 18px; margin-top: 10px; }
+  .accordion-body li { margin-bottom: 8px; }
+  .accordion-body strong { color: var(--cream); }
+
+  /* TIPS */
+  .tip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .tip {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    background: var(--mid);
+  }
+
+  .tip-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .tip p { font-size: 14px; color: var(--text-muted); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 32px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  footer strong { color: var(--cream); }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 60px 20px 60px; }
+    .container { padding: 0 20px; }
+    .glossary-item { grid-template-columns: 1fr; gap: 6px; }
+    .deeper-block { padding: 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Jungle × Claude 101</span>
+  <ul class="nav-links">
+    <li><a href="#what-is-it">What is it</a></li>
+    <li><a href="#prompts">Prompts by team</a></li>
+    <li><a href="#tips">Getting better</a></li>
+    <li><a href="#glossary">Glossary</a></li>
+    <li><a href="#deeper">Going deeper</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Internal resource — Claude 101</div>
+  <h1>Stop doing it<br>manually. <span>Use AI.</span></h1>
+  <p>This is the leave-behind from our Claude 101 session. Everything on this page is here to help you use AI in your actual day-to-day — not in theory, but in the work you're already doing.</p>
+</div>
+
+<!-- WHAT IS IT -->
+<section id="what-is-it">
+  <div class="container">
+    <div class="section-label">01 — The basics</div>
+    <h2>What even is Claude?</h2>
+    <p>Claude is Anthropic's AI assistant — think of it as an extremely well-read, very fast thinking partner that never gets tired and has no ego about the work. You talk to it in plain English. It writes, thinks, analyses, summarises, and drafts. You stay in charge.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>It's a conversation</h3>
+        <p>You don't need special commands. Write to it like you'd write to a smart colleague. The more context you give, the better the output.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>It doesn't remember you</h3>
+        <p>Each new chat starts fresh. Paste in the context it needs — a brief, a doc, some background — and it'll work with that.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✏️</div>
+        <h3>First draft, not final draft</h3>
+        <p>Treat its output as a fast starting point, not a finished thing. Edit it. Push back. Ask it to try again differently.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔒</div>
+        <h3>Don't paste client data</h3>
+        <p>Use Claude for your thinking and drafting. Avoid pasting confidential client data, personal info, or anything commercially sensitive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMPTS BY TEAM -->
+<section id="prompts">
+  <div class="container">
+    <div class="section-label">02 — Prompts by team</div>
+    <h2>Things you can try today</h2>
+    <p>Copy any of these prompts and adapt them to your work. They're starting points, not scripts. Click <strong>copy</strong> to grab the text.</p>
+
+    <div class="prompt-section">
+
+      <!-- STRATEGY & INSIGHT -->
+      <div class="team-block">
+        <div class="team-label">
+          <div class="dot"></div>
+          <h3>Strategy &amp; Insight</h3>
+        </div>
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <span class="prompt-text">"Here's a brand brief: [paste brief]. Summarise the core tension in two sentences, then give me five strategic angles we could take."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Here\'s a brand brief: [paste brief]. Summarise the core tension in two sentences, then give me five strategic angles we could take.')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"I'm going into a strategic planning meeting with [client/brand]. What questions should I be asking them about their social maturity?"</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'I\'m going into a strategic planning meeting with [client/brand]. What questions should I be asking them about their social maturity?')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"Here are 10 posts that performed well for us last quarter: [paste]. What patterns do you see? What does that tell us about audience behaviour?"</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Here are 10 posts that performed well for us last quarter: [paste]. What patterns do you see? What does that tell us about audience behaviour?')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"Write a one-page competitor landscape for [brand] covering their social presence, content approach, and apparent strategy. Use what you know, and flag where I should verify."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Write a one-page competitor landscape for [brand] covering their social presence, content approach, and apparent strategy. Use what you know, and flag where I should verify.')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL / CONTENT -->
+      <div class="team-block">
+        <div class="team-label">
+          <div class="dot"></div>
+          <h3>Social / Content</h3>
+        </div>
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <span class="prompt-text">"Write five caption options for this post. Tone: [playful/punchy/informative]. Platform: [Instagram/TikTok]. One should feel editorial, one conversational, one bold."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Write five caption options for this post. Tone: [playful/punchy/informative]. Platform: [Instagram/TikTok]. One should feel editorial, one conversational, one bold.')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"I need a content calendar for [brand] covering [month]. Core themes: [X, Y, Z]. Give me 12 post ideas with format, hook, and caption direction for each."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'I need a content calendar for [brand] covering [month]. Core themes: [X, Y, Z]. Give me 12 post ideas with format, hook, and caption direction for each.')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"Rewrite this caption in three different tones: dry and witty, warm and direct, hype-led. Keep it under 150 characters each. Original: [paste]"</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Rewrite this caption in three different tones: dry and witty, warm and direct, hype-led. Keep it under 150 characters each. Original: [paste]')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"Give me 10 trending content formats for [TikTok/Instagram Reels] that a food brand could legitimately use right now."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Give me 10 trending content formats for [TikTok/Instagram Reels] that a food brand could legitimately use right now.')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CREATIVE -->
+      <div class="team-block">
+        <div class="team-label">
+          <div class="dot"></div>
+          <h3>Creative</h3>
+        </div>
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <span class="prompt-text">"I'm concepting a campaign for [brand]. Audience: [X]. Brief in one line: [Y]. Give me five campaign territories, each with a name, one-liner, and example execution."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'I\'m concepting a campaign for [brand]. Audience: [X]. Brief in one line: [Y]. Give me five campaign territories, each with a name, one-liner, and example execution.')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"Critique this creative idea honestly: [describe idea]. What's strong about it? What's the weakest point? What would make it more culturally relevant?"</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Critique this creative idea honestly: [describe idea]. What\'s strong about it? What\'s the weakest point? What would make it more culturally relevant?')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"I need to write a creative rationale for a deck. Campaign idea: [X]. Write it in 150 words — confident, not jargon-heavy, written for a marketing director."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'I need to write a creative rationale for a deck. Campaign idea: [X]. Write it in 150 words — confident, not jargon-heavy, written for a marketing director.')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE / PAID -->
+      <div class="team-block">
+        <div class="team-label">
+          <div class="dot"></div>
+          <h3>Performance / Paid Media</h3>
+        </div>
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <span class="prompt-text">"Write three Meta ad copy variants for [product/brand]. Objective: [awareness/conversion]. Each needs: a hook line, body (max 80 words), and CTA. Tone: [X]."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Write three Meta ad copy variants for [product/brand]. Objective: [awareness/conversion]. Each needs: a hook line, body (max 80 words), and CTA. Tone: [X].')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"Here's a campaign performance summary: [paste data or description]. In plain English, what are the three most important things this tells us, and what should we do differently?"</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Here\'s a campaign performance summary: [paste data or description]. In plain English, what are the three most important things this tells us, and what should we do differently?')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"I need to explain [Meta's Advantage+ / TikTok Smart Performance / attribution windows] to a client in plain language. Write a two-paragraph explanation with no jargon."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'I need to explain [Meta\'s Advantage+ / TikTok Smart Performance / attribution windows] to a client in plain language. Write a two-paragraph explanation with no jargon.')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTION -->
+      <div class="team-block">
+        <div class="team-label">
+          <div class="dot"></div>
+          <h3>Production</h3>
+        </div>
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <span class="prompt-text">"Write a production brief for a short-form video. Brand: [X]. Objective: [Y]. Format: [TikTok vertical, 30s]. Include: shot list direction, talent brief, key message, and one example reference."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Write a production brief for a short-form video. Brand: [X]. Objective: [Y]. Format: [TikTok vertical, 30s]. Include: shot list direction, talent brief, key message, and one example reference.')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"I need to write up a post-shoot wrap report. Here are my rough notes: [paste]. Turn this into a clean one-page summary for the client."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'I need to write up a post-shoot wrap report. Here are my rough notes: [paste]. Turn this into a clean one-page summary for the client.')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BD / GROWTH -->
+      <div class="team-block">
+        <div class="team-label">
+          <div class="dot"></div>
+          <h3>BD / Growth</h3>
+        </div>
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <span class="prompt-text">"Write a cold outreach email to [role] at [brand type]. They're in the [sector] space. We've worked with similar brands including [X]. Keep it under 120 words. No filler. Lead with a provocation, not a pitch."</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'Write a cold outreach email to [role] at [brand type]. They\'re in the [sector] space. We\'ve worked with similar brands including [X]. Keep it under 120 words. No filler. Lead with a provocation, not a pitch.')">Copy</button>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-text">"I have a creds meeting with [brand] next week. Here's what I know about them: [paste]. What questions should I ask? What should I know before I walk in?"</span>
+            <button class="copy-btn" onclick="copyPrompt(this, 'I have a creds meeting with [brand] next week. Here\'s what I know about them: [paste]. What questions should I ask? What should I know before I walk in?')">Copy</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GETTING BETTER AT PROMPTING -->
+<section id="tips">
+  <div class="container">
+    <div class="section-label">03 — Getting better</div>
+    <h2>How to get better outputs</h2>
+    <p>The quality of what Claude gives you is almost entirely determined by the quality of what you give it. A few habits that make a real difference.</p>
+
+    <div class="tip-grid">
+      <div class="tip">
+        <div class="tip-label">Give it a role</div>
+        <p>"Act as a senior strategist at a social agency" primes it to think like the right person for the job.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-label">Tell it who it's for</div>
+        <p>"This is for a marketing director with no patience for jargon" changes the output dramatically.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-label">Paste in context</div>
+        <p>Claude doesn't know your client. Paste in the brief, the brand, the tone of voice doc. It uses all of it.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-label">Ask for options</div>
+        <p>"Give me five versions, each with a different tone" gets you range. Pick the best, ask it to push further.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-label">Tell it what to avoid</div>
+        <p>"No jargon. No bullet points. Don't use the word 'leverage'." Constraints produce better results.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-label">Push back</div>
+        <p>"That's too safe — try it again but more provocative" works exactly as you'd expect. It responds to direction.</p>
+      </div>
+      <div class="tip">
+        <div class="tip-label">Specify format</div>
+        <p>"Give this to me as a table" / "in two short paragraphs" / "as a numbered list with no more than 8 items."</p>
+      </div>
+      <div class="tip">
+        <div class="tip-label">Ask it to think first</div>
+        <p>"Before you write the copy, tell me your strategic read on this brief." Thinking out loud produces smarter outputs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="container">
+    <div class="section-label">04 — Glossary</div>
+    <h2>Words you'll hear</h2>
+    <p>No jargon left unexplained.</p>
+
+    <div class="glossary-list">
+      <div class="glossary-item">
+        <div class="glossary-term">LLM</div>
+        <div class="glossary-def">Large Language Model. The underlying technology behind Claude, ChatGPT, Gemini and others. Trained on enormous amounts of text to predict and generate language. Not a search engine. Not a database. A pattern-matching system trained to produce useful responses.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Prompt</div>
+        <div class="glossary-def">What you type to Claude. The instruction, question, or piece of context you give it. The quality of your prompt is the single biggest lever you have over the quality of the output.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Context window</div>
+        <div class="glossary-def">The amount of text Claude can "hold in mind" in a single conversation. Think of it as working memory. It's large — Claude can read an entire document — but it resets when you start a new chat.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Hallucination</div>
+        <div class="glossary-def">When Claude states something confidently that turns out to be wrong. It can invent statistics, misattribute quotes, or get recent facts wrong. Always verify anything you're going to use in client-facing work.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">System prompt</div>
+        <div class="glossary-def">Invisible instructions given to Claude before you start talking. Used by developers to give it a persona, rules, or context that applies across every message. When you use Claude through a custom tool, there's usually a system prompt running in the background.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">MCP Server</div>
+        <div class="glossary-def">Model Context Protocol. A way of connecting Claude to external tools and data sources — like HubSpot, Slack, Google Drive, or a database. Instead of copying and pasting data into Claude, MCP lets Claude pull it directly. Relevant for data, insight, and growth teams who want Claude operating inside their actual systems.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">GitHub</div>
+        <div class="glossary-def">A platform for storing and managing code (and other files) with version history. Think of it like Google Drive, but for code, with the ability to track every change ever made. It's also how custom tools and dashboards get published online.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">GitHub Pages</div>
+        <div class="glossary-def">A free hosting service built into GitHub. You push a file to GitHub and it becomes a live website. This page is hosted on GitHub Pages.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">API</div>
+        <div class="glossary-def">Application Programming Interface. The "back door" to a product that lets you connect it to other systems programmatically. When Claude integrates with HubSpot or Supabase, it's doing so through an API.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Token</div>
+        <div class="glossary-def">The unit Claude thinks in — roughly a word or word-fragment. Longer conversations and documents use more tokens. Relevant if you're building on the API and managing costs, but not something to worry about in day-to-day use.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOING DEEPER -->
+<section id="deeper">
+  <div class="container">
+    <div class="section-label">05 — Going deeper</div>
+    <h2>For the data &amp; insight leads</h2>
+    <p>This track is for anyone in strategy, insight, or data who wants to go beyond the chat interface and start using Claude inside your actual systems.</p>
+
+    <div class="deeper-block">
+      <div class="badge">Advanced track</div>
+      <h3>Connecting Claude to your data with MCP</h3>
+      <p>The chat interface is the starting point. The real power comes when Claude can pull data directly from HubSpot, your analytics tools, or a database — without you copying anything in manually.</p>
+
+      <div class="step-list">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Get a Claude Pro account</h4>
+            <p>You need Claude.ai Pro (or Team) to use MCP integrations. This unlocks the ability to connect external tools.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Go to Settings → Integrations</h4>
+            <p>In Claude.ai, you'll find a list of available integrations. Google Drive, Gmail, and calendar are pre-built. Others (like HubSpot) require an MCP server setup.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Connect Google Drive first</h4>
+            <p>The easiest win. Once connected, you can say "summarise the Q2 strategy doc in my Drive" and Claude pulls it directly. No copying and pasting.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Talk to Growth about HubSpot + data connections</h4>
+            <p>Jungle's BD dashboard already runs Claude against live HubSpot data. If you want Claude connected to your team's data sources, let's scope it together.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion" style="margin-top: 40px;">
+
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          What is GitHub and why does it matter to me?
+          <span class="accordion-arrow">↓</span>
+        </button>
+        <div class="accordion-body">
+          <p>GitHub is where code lives. Every custom tool Jungle has built — the BD planner, the outreach generator, this page — is a file sitting in a GitHub repository.</p>
+          <ul>
+            <li><strong>You don't need to write code to use it.</strong> But understanding it means you can ask for changes, track what's been built, and have an informed conversation about what's possible.</li>
+            <li><strong>GitHub Pages</strong> is how those files become live websites instantly — no server costs, no hosting contracts.</li>
+            <li><strong>Version control</strong> means every change is tracked. If something breaks, you can always go back.</li>
+          </ul>
+          <p style="margin-top: 12px;">If you want to be able to edit or contribute to internal tools directly, the next step is getting added to the <strong>jungle-is-massive</strong> GitHub org and going through a short walkthrough.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          Using Claude for data analysis and reporting
+          <span class="accordion-arrow">↓</span>
+        </button>
+        <div class="accordion-body">
+          <p>This is one of the highest-value use cases for the insight team. Claude can:</p>
+          <ul>
+            <li><strong>Read a spreadsheet or data export</strong> — paste CSV data or upload a file and ask it to summarise, spot anomalies, or draw conclusions.</li>
+            <li><strong>Write the narrative around your numbers</strong> — "Here's the campaign data. Write a client-facing performance summary in 200 words."</li>
+            <li><strong>Suggest what to measure</strong> — "We're running a brand awareness campaign for [X]. What metrics should we be tracking and why?"</li>
+            <li><strong>Translate data into recommendations</strong> — "Engagement dropped 30% in week 3. What hypotheses should we test?"</li>
+          </ul>
+          <p style="margin-top: 12px;">The missing piece is getting Claude connected to your live data sources — not just exports. That's where MCP comes in.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          Building custom Claude-powered tools
+          <span class="accordion-arrow">↓</span>
+        </button>
+        <div class="accordion-body">
+          <p>Everything in Jungle's BD toolkit — the outreach generator, the dashboard, the intermediary planner — is a custom Claude-powered tool built on GitHub Pages.</p>
+          <ul>
+            <li><strong>What this means:</strong> you can have a tool built specifically for your team's workflow, not a generic off-the-shelf product.</li>
+            <li><strong>Examples of what's been built:</strong> a prospect outreach generator that matches Jungle's portfolio against a lead list; a BD activity dashboard pulling live from HubSpot.</li>
+            <li><strong>What you'd need:</strong> a clear description of the problem you're trying to solve and 30 minutes with the Growth team to scope it.</li>
+          </ul>
+          <p style="margin-top: 12px;">Jungle Labs should probably own a roadmap of these tools. If that's not happening yet, it should be.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header" onclick="toggleAccordion(this)">
+          Prompting for insight work specifically
+          <span class="accordion-arrow">↓</span>
+        </button>
+        <div class="accordion-body">
+          <p>A few prompting patterns that work especially well for strategy and insight work:</p>
+          <ul>
+            <li><strong>Steel man the brief:</strong> "Here's our current thinking on this brief. Argue against it. What are we missing?"</li>
+            <li><strong>Synthesis from multiple sources:</strong> Paste three reports or articles and ask "What's the common thread here? What's the tension?"</li>
+            <li><strong>Scenario planning:</strong> "If [platform] changes its algorithm again in the next 6 months, what are the three most likely scenarios and how should we prepare?"</li>
+            <li><strong>Audience modelling:</strong> "Describe the mindset of a 28-year-old woman who follows [Twisted / Four Nine / VT]. What does she value? What annoys her?"</li>
+            <li><strong>Trend sense-checking:</strong> "Is [trend] genuinely culturally durable or is it a moment? Argue both sides."</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Jungle Creations</strong> — Internal resource. Not for external distribution.<br>
+  <span style="margin-top: 8px; display: block;">Built by Growth. Questions? Talk to Coris.</span>
+</footer>
+
+<script>
+  function copyPrompt(btn, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  function toggleAccordion(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.accordion-arrow');
+    const isOpen = body.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.accordion-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.accordion-arrow').forEach(a => a.classList.remove('open'));
+
+    if (!isOpen) {
+      body.classList.add('open');
+      arrow.classList.add('open');
+    }
+  }
+</script>
+
+</body>
+</html>
